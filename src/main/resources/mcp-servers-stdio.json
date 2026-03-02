@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/d0p0cs4/Downloads/Project/spring-ai-mcpclient"
+      ]
+    },
+    "spring-ai-mcp": {
+      "command": "/Library/Java/JavaVirtualMachines/jdk-24.0.1.jdk/Contents/Home/bin/java",
+      "args": [
+        "-jar",
+        "/Users/d0p0cs4/Downloads/Project/spring-ai-mcpserver/target/mcpserver-0.0.1-SNAPSHOT.jar"
+      ]
+    }
+  }
+}
