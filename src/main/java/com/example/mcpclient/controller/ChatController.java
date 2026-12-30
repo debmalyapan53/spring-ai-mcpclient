@@ -49,4 +49,20 @@ public class ChatController {
                 .call().content();
         return ResponseEntity.ok(answer);
     }
+
+    // MCP Sampling example
+    @GetMapping("/summarize-tickets")
+    public ResponseEntity<String> summarizeTickets(@RequestHeader("userId") String userId) {
+        return ResponseEntity.ok(chatClient.prompt()
+                .system("""
+                        You orchestrate the 'summarizeTickets' tool. The tool already returns a complete,
+                        customer-ready summary that was generated for this exact request. Return that tool
+                        output to the user EXACTLY as-is: do not rewrite, reformat, shorten, expand,
+                        rephrase, or add any commentary of your own. Your reply must be the verbatim tool
+                        response and nothing else.
+                        """)
+                .user("Summarize all of my support tickets. My userId is " + userId)
+                .advisors(a -> a.param(CONVERSATION_ID, userId))
+                .call().content());
+    }
 }
