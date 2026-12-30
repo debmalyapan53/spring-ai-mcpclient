@@ -23,6 +23,12 @@ public class ChatController {
     public ResponseEntity<String> helpDesk(@RequestHeader("userId") String userId,
                                            @RequestParam("message") String message) {
         String answer = chatClient.prompt()
+                .system(s -> s.text("""
+                                The current user's userId is {userId}.
+                                Always use this userId when calling tools that need a userId.
+                                Never ask the user for their userId.
+                                """)
+                        .param("userId", userId))
                 .advisors(a -> a.param(CONVERSATION_ID, userId))
                 .user(message)
                 .call().content();
